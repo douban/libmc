@@ -199,16 +199,16 @@ hashFunc: hashing function for keys. possible values:
 HashMD5, HashFNV1_32, HashFNV1a32, HashCRC32
 NOTE: fnv1_32, fnv1a_32, crc_32 implementations
 in libmc are per each spec, but they're not compatible
-with corresponding implementions in libmemcached.
+with corresponding implementations in libmemcached.
 NOTE: The hashing algorithm for host mapping on continuum is always md5.
 
 failover: Whether to failover to next server when current server is
 not available. default: False
 
 disableLock: Whether to disable a lock of type sync.Mutex which will be
-use in every retrieval/storage command. default False.
+used in every retrieval/storage command. default False.
 */
-// FIXME(Harry): the disableLock option is not working now, 'cause we've add a connection pool to golibmc.
+// FIXME(Harry): the disableLock option is not working now, 'cause we've added a connection pool to golibmc.
 func New(servers []string, noreply bool, prefix string, hashFunc int, failover bool, disableLock bool) (client *Client) {
 	client = new(Client)
 	client.servers = servers
@@ -295,7 +295,7 @@ func (client *Client) connectionOpener() {
 
 // Open one new connection
 func (client *Client) openNewConnection() {
-	// maybeOpenNewConnctions has already executed client.numOpen++ before it sent
+	// maybeOpenNewConnections has already executed client.numOpen++ before it sent
 	// on client.openerCh. This function must execute client.numOpen-- if the
 	// connection fails or is closed before returning.
 	if client.closed {
@@ -449,7 +449,7 @@ func (client *Client) conn(ctx context.Context) (*conn, error) {
 	if err == nil {
 		return cn, nil
 	}
-	// If we get ErrBadConn, it means the free conn is reach its maxLifetime.
+	// If we get ErrBadConn, it means the free conn has reached its maxLifetime.
 	// So we decide to force create a new connection.
 	if err == ErrBadConn {
 		return client._conn(ctx, false)
@@ -654,7 +654,7 @@ func (cn *conn) configHashFunction(val int) {
 //	ConnectTimeout
 //	RetryTimeout
 //
-// timeout should of type time.Duration
+// timeout should be of type time.Duration
 func (client *Client) ConfigTimeout(cCfgKey C.config_options_t, timeout time.Duration) {
 	client.lk.Lock()
 	defer client.lk.Unlock()
@@ -670,7 +670,7 @@ func (client *Client) ConfigTimeout(cCfgKey C.config_options_t, timeout time.Dur
 
 // GetServerAddressByKey will return the address of the memcached
 // server where a key is stored (assume all memcached servers are
-// accessiable and wonot establish any connections. )
+// accessible and will not establish any connections. )
 func (client *Client) GetServerAddressByKey(ctx context.Context, key string) string {
 	rawKey := client.addPrefix(key)
 
@@ -692,7 +692,7 @@ func (client *Client) GetServerAddressByKey(ctx context.Context, key string) str
 // GetRealtimeServerAddressByKey will return the address of the memcached
 // server where a key is stored. (Will try to connect to
 // corresponding memcached server and may failover accordingly. )
-// if no server is avaiable, an empty string will be returned.
+// if no server is available, an empty string will be returned.
 func (client *Client) GetRealtimeServerAddressByKey(ctx context.Context, key string) string {
 	rawKey := client.addPrefix(key)
 
@@ -826,12 +826,12 @@ func (client *Client) Replace(ctx context.Context, item *Item) error {
 	return client.store(ctx, "replace", item)
 }
 
-// Prepend value to an existed key
+// Prepend value to an existing key
 func (client *Client) Prepend(ctx context.Context, item *Item) error {
 	return client.store(ctx, "prepend", item)
 }
 
-// Append value to an existed key
+// Append value to an existing key
 func (client *Client) Append(ctx context.Context, item *Item) error {
 	return client.store(ctx, "append", item)
 }

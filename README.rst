@@ -43,7 +43,7 @@ we've tried our best to avoid them. libmc also supports the ``set_multi``
 command, which is not natively supported by the `memcached
 protocol <https://github.com/memcached/memcached/blob/master/doc/protocol.txt>`__.
 Some techniques have been applied to make ``set_multi`` command extremely fast
-in libmc (compared to similiar libraries).
+in libmc (compared to similar libraries).
 
 Configuration
 -------------
@@ -77,7 +77,7 @@ Configuration
 
 
 -  ``servers``: a list of memcached server addresses. Each address
-   should be formated as ``hostname[:port] [alias]``, where ``port`` and
+   should be formatted as ``hostname[:port] [alias]``, where ``port`` and
    ``alias`` are optional. If ``port`` is not given, the default port ``11211``
    will be used. If given, ``alias`` will be used to compute the server hash,
    which would otherwise be computed based on ``host`` and ``port``
@@ -105,7 +105,7 @@ Configuration
 
    **NOTE:** fnv1\_32, fnv1a\_32, crc\_32 implementations in libmc are
    per each spec, but they're not compatible with corresponding
-   implementions in libmemcached.
+   implementations in libmemcached.
 
 -  ``failover``: Whether to failover to next server when current server
    is not available. Default: ``False``
@@ -113,7 +113,7 @@ Configuration
 -  ``MC_POLL_TIMEOUT`` Timeout parameter used during set/get procedure.
    Default: ``300`` ms
 -  ``MC_CONNECT_TIMEOUT`` Timeout parameter used when connecting to
-   memcached server in the initial phase. Default: ``100`` ms
+   memcached server in the initial phase. Default: ``10`` ms
 -  ``MC_RETRY_TIMEOUT`` When a server is not available due to server-end
    error, libmc will try to establish the broken connection in every
    ``MC_RETRY_TIMEOUT`` s until the connection is back to live. Default:
@@ -151,7 +151,7 @@ Why reinventing the wheel?
 
 Before libmc, we were using
 `python-libmemcached <https://github.com/douban/python-libmemcached>`__,
-which is a python extention for
+which is a python extension for
 `libmemcached <http://libmemcached.org/libMemcached.html>`__.
 libmemcached is quite weird and buggy. After nearly one decade, there're
 still some unsolved bugs.
@@ -177,8 +177,8 @@ details. ``libmc.ThreadedClient`` and ``libmc.ClientPool`` are not compatible.
 
 ``gevent.monkey.patch_all()`` will override
 ``threading.current_thread().ident`` to Greenlet's ID,
-this will cause libmc to throw a ThreadUnSafe error
-or run into dead lock, you should only patch the things
+this will cause libmc to throw a ThreadUnsafe error
+or run into deadlock, you should only patch the things
 that you need, e.g.
 
 .. code:: python
